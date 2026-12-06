@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitali Enterprises - Solar Quotation & Proposal Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* A4 Page Styling */
+        .a4-page {
+            background: white;
+            box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.1);
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2.25rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        @media (max-width: 640px) {
+            .a4-page {
+                padding: 1.25rem;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            body {
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            .a4-page {
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .a4-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== ATTRACTIVE SOLAR LOGIN PAGE ==================== -->
+    <div id="loginScreen" class="no-print fixed inset-0 z-50 bg-slate-950 flex items-center justify-center p-4 overflow-y-auto">
+        <!-- Background Glow Effects -->
+        <div class="fixed inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-40 -left-40 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+            
+            <!-- Left Side: Solar Poster & Branding -->
+            <div class="md:col-span-6 bg-gradient-to-br from-amber-500 via-orange-600 to-slate-900 p-8 text-white flex flex-col justify-between relative overflow-hidden">
+                <!-- Decorative Solar Grid SVG -->
+                <svg class="absolute right-0 bottom-0 w-64 h-64 text-white/10 translate-x-12 translate-y-12 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+                    <circle cx="100" cy="100" r="45" />
+                    <path d="M100 10 L105 40 L95 40 Z M100 190 L105 160 L95 160 Z M10 100 L40 95 L40 105 Z M190 100 L160 95 L160 105 Z M36 36 L60 53 L53 60 Z M164 164 L140 147 L147 140 Z M164 36 L147 60 L140 53 Z M36 164 L53 140 L60 147 Z" />
+                </svg>
+
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold uppercase tracking-wider mb-6 border border-white/20">
+                        <i class="fa-solid fa-sun text-amber-300"></i> PM Surya Ghar Yojana Partner
+                    </div>
+                    <h1 class="text-3xl font-extrabold tracking-tight leading-tight mb-2">MITALI ENTERPRISES</h1>
+                    <p class="text-amber-100 text-sm font-medium">Solar EPC & Renewable Energy Solutions, Malegaon</p>
+                </div>
+
+                <!-- Poster Highlights -->
+                <div class="my-8 space-y-3 relative z-10">
+                    <div class="bg-slate-950/40 backdrop-blur-md border border-white/10 rounded-2xl p-4 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-solar-panel"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">High-Efficiency Bifacial Panels</h3>
+                            <p class="text-xs text-amber-100/80">25 Years Performance Warranty</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/40 backdrop-blur-md border border-white/10 rounded-2xl p-4 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Up to ₹78,000 Govt. Subsidy</h3>
+                            <p class="text-xs text-amber-100/80">Fast Net Metering & Complete Paperwork</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-amber-100/80 flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-amber-300"></i>
+                    <span>Near Sai Celebration Mangal Karyalay, Nampur Road, Malegaon</span>
+                </div>
+            </div>
+
+            <!-- Right Side: Staff Login Form -->
+            <div class="md:col-span-6 p-8 sm:p-10 flex flex-col justify-center bg-slate-900 text-white">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-white">Staff Portal Login</h2>
+                    <p class="text-sm text-slate-400 mt-1">Sign in to generate & manage customer solar quotations.</p>
+                </div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">User ID</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="text" id="loginId" value="MITALI ENTERPRISES" required class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm font-semibold">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input type="password" id="loginPass" value="12345678" required class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm font-semibold">
+                            <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer">
+                                <i id="eyeIcon" class="fa-solid fa-eye text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="loginError" class="hidden text-xs text-red-400 font-medium bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> Invalid User ID or Password!
+                    </p>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition cursor-pointer flex items-center justify-center gap-2 mt-2">
+                        <span>Login to Portal</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-slate-800 text-center text-xs text-slate-500">
+                    Authorized Staff Access Only • Mitali Enterprises
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Portal Wrapper (Hidden until Login) -->
+    <div id="mainPortal" class="hidden flex-1 flex flex-col">
+
+    <!-- Top Navigation Header (Hidden on Print) -->
+    <header class="no-print bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-amber-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-md shadow-orange-500/20">
+                    <i class="fa-solid fa-solar-panel text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">MITALI ENTERPRISES</h1>
+                    <p class="text-xs text-amber-400 font-medium">Solar Quotation & Proposal Portal</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <button type="button" onclick="openSavedModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition flex items-center gap-2 cursor-pointer border border-slate-700">
+                    <i class="fa-solid fa-folder-open text-amber-400"></i>
+                    <span>Saved (<span id="savedCountBadge">0</span>)</span>
+                </button>
+                <button type="button" onclick="saveQuotation()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition shadow-md shadow-blue-600/20 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <span class="hidden sm:inline">Save Quote</span>
+                </button>
+                <button type="button" onclick="resetForm()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition flex items-center gap-2 cursor-pointer border border-slate-700">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span class="hidden sm:inline">Reset</span>
+                </button>
+                <button type="button" onclick="shareWhatsApp()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition shadow-md shadow-emerald-600/20 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Share on WhatsApp</span>
+                </button>
+                <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-sm font-semibold transition shadow-md shadow-orange-500/25 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Print / Save PDF</span>
+                </button>
+                <button type="button" onclick="handleLogout()" title="Logout" class="px-3 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm font-medium transition flex items-center gap-1.5 cursor-pointer border border-red-500/20">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span class="hidden sm:inline">Logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toast-message">Action completed!</span>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT COLUMN: Control Panel (Hidden on Print) -->
+            <section class="no-print lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+
+                <!-- 1. Quick Presets -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
+                    <div class="flex items-center gap-2.5 mb-3.5 pb-2.5 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-bolt"></i>
+                        </span>
+                        <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide">Quick System Presets</h2>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="applyPreset(1)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="1">1 kW</button>
+                        <button type="button" onclick="applyPreset(2)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="2">2 kW</button>
+                        <button type="button" onclick="applyPreset(3)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="3">3 kW</button>
+                        <button type="button" onclick="applyPreset(3.5)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500 text-white transition cursor-pointer" data-kw="3.5">3.5 kW</button>
+                        <button type="button" onclick="applyPreset(5)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="5">5 kW</button>
+                        <button type="button" onclick="applyPreset(10)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="10">10 kW</button>
+                    </div>
+                </div>
+
+                <!-- 2. Customer Details -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
+                    <div class="flex items-center gap-2.5 mb-3.5 pb-2.5 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide">Customer Details</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Customer Name</label>
+                            <input type="text" id="custName" value="RAVI KANNOR" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm font-medium">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Proposal Date</label>
+                                <input type="date" id="quoteDate" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number</label>
+                                <input type="tel" id="custPhone" value="705716XX16" placeholder="e.g., 9876543210" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Village / Address</label>
+                            <input type="text" id="custAddress" placeholder="e.g., Tal. Malegaon, Dist. Nashik" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. System & Pricing Inputs -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
+                    <div class="flex items-center gap-2.5 mb-3.5 pb-2.5 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-sliders"></i>
+                        </span>
+                        <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wide">System & Pricing</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Capacity (kW)</label>
+                                <input type="number" id="sysCapacity" value="3.5" min="0.5" step="0.5" oninput="onManualCapacityChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Phase</label>
+                                <select id="sysPhase" onchange="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm bg-white">
+                                    <option value="Single Phase">Single Phase</option>
+                                    <option value="Three Phase">Three Phase</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Panel Brand</label>
+                            <select id="panelBrand" onchange="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm bg-white">
+                                <option value="Waaree Mono TOPCon Bifacial DCR">Waaree Mono TOPCon Bifacial DCR</option>
+                                <option value="Adani Solar">Adani Solar</option>
+                                <option value="Tata Power Solar">Tata Power Solar</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Panel Wattage (Wp)</label>
+                                <select id="panelWattage" onchange="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm bg-white">
+                                    <option value="580">580 Wp</option>
+                                    <option value="610">610 Wp</option>
+                                    <option value="545">545 Wp</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Inverter Brand</label>
+                                <select id="inverterBrand" onchange="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm bg-white">
+                                    <option value="Polycab">Polycab</option>
+                                    <option value="Solax">Solax</option>
+                                    <option value="Waaree">Waaree</option>
+                                    <option value="Tata Power">Tata Power</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Total Cost (Incl. GST)</label>
+                                <input type="number" id="totalCost" value="195000" min="0" step="1000" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-bold text-slate-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">PM Surya Ghar Subsidy</label>
+                                <input type="number" id="subsidyAmount" value="78000" min="0" step="1000" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-emerald-700">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Electricity Unit Rate (₹/Unit)</label>
+                            <input type="number" id="unitRate" value="10" min="1" step="0.5" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-medium">
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-900 text-white flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-300">Net Effective Cost:</span>
+                            <span id="sidebarNetCost" class="text-base font-extrabold text-amber-400">₹ 1,17,000</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT COLUMN: Live 3-Page A4 Proposal Preview -->
+            <section class="lg:col-span-8 print-only-container">
+                <div class="no-print flex items-center justify-between mb-3 px-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Live 3-Page A4 Proposal Preview
+                    </span>
+                    <span class="text-xs text-slate-400">Clean Print & PDF Ready</span>
+                </div>
+
+                <!-- ==================== PAGE 1: COVER & FACTS AT A GLANCE ==================== -->
+                <div class="a4-page">
+                    <!-- Executive Header -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b-2 border-amber-500">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 border-2 border-amber-500 flex items-center justify-center text-amber-400 shadow-sm">
+                                <i class="fa-solid fa-solar-panel text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">MITALI ENTERPRISES</h2>
+                                <p class="text-xs font-bold text-emerald-700 uppercase tracking-widest">Solar EPC & Renewable Energy Solutions</p>
+                            </div>
+                        </div>
+                        <div class="text-left sm:text-right text-xs text-slate-600 space-y-0.5">
+                            <p class="font-semibold text-slate-800"><i class="fa-solid fa-phone text-amber-500 mr-1"></i> 7559209975 / 7020060349</p>
+                            <p><i class="fa-solid fa-envelope text-amber-500 mr-1"></i> mitalienterprises25@gmail.com</p>
+                            <p class="max-w-xs">Near Sai Celebration Mangal Karyalay, Nampur Road, Malegaon 423203</p>
+                        </div>
+                    </div>
+
+                    <!-- Proposal Banner -->
+                    <div class="my-6 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-6 shadow-sm border-l-4 border-amber-500">
+                        <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider">Techno-Commercial Proposal</span>
+                            <span class="text-xs text-slate-300">Date: <strong id="p1Date" class="text-white">06 Dec 2026</strong></span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold leading-snug text-white">
+                            <span id="p1Capacity">3.5</span> KW (<span id="p1Phase">Single Phase</span>) Grid Connected Roof-top Solar System
+                        </h3>
+                        <div class="mt-4 pt-3 border-t border-slate-700/80 flex flex-wrap justify-between items-center gap-2 text-sm">
+                            <div>
+                                <span class="text-slate-400 text-xs uppercase tracking-wider block">Prepared For:</span>
+                                <span id="p1CustName" class="font-bold text-amber-400 text-base">RAVI KANNOR</span>
+                            </div>
+                            <div class="text-left sm:text-right text-xs text-slate-300">
+                                <p id="p1CustAddress" class="hidden"></p>
+                                <p id="p1CustPhone" class="hidden"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Introduction -->
+                    <div class="mb-6">
+                        <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-amber-500 rounded-full"></span> Introduction
+                        </h4>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            We at <strong>MITALI ENTERPRISES</strong> assist our clients with optimum solutions to reduce energy consumption and environmental impact through world-class turn-key solar energy systems. We provide complete EPC solutions—from concept to commissioning and operation & maintenance—delivering risk-free yields, high durability, and dedicated local support.
+                        </p>
+                    </div>
+
+                    <!-- 1. Facts & Figures at a Glance -->
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-emerald-600 rounded-full"></span> 1. Facts & Figures at a Glance
+                        </h4>
+                        <div class="overflow-hidden rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-slate-900 text-white">
+                                        <th class="py-2.5 px-3.5 font-semibold w-12">No.</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Description</th>
+                                        <th class="py-2.5 px-3.5 font-semibold text-right">Details / Remarks</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3.5 text-slate-500 font-medium">1</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">Solar PV System Capacity</td>
+                                        <td class="py-2 px-3.5 font-bold text-slate-900 text-right"><span id="fCapacity">3.5</span> kWp (<span id="fPhase">Single Phase</span>)</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="py-2 px-3.5 text-slate-500 font-medium">2</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">Solar Cell Technology</td>
+                                        <td id="fTech" class="py-2 px-3.5 font-semibold text-slate-800 text-right">Waaree Mono TOPCon Bifacial DCR</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3.5 text-slate-500 font-medium">3</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">Shadow-Free Area Required</td>
+                                        <td class="py-2 px-3.5 font-semibold text-slate-800 text-right"><span id="fArea">350</span> Sq. Ft. (~<span id="fAreaSqm">33</span> Sq. Mtr.)</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="py-2 px-3.5 text-slate-500 font-medium">4</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">Implementation Timeline</td>
+                                        <td class="py-2 px-3.5 font-semibold text-slate-800 text-right">45 Days</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3.5 text-slate-500 font-medium">5</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">Total Project Cost (Incl. GST)</td>
+                                        <td id="fTotalCost" class="py-2 px-3.5 font-bold text-slate-900 text-right">₹ 1,95,000</td>
+                                    </tr>
+                                    <tr class="bg-emerald-50/60">
+                                        <td class="py-2 px-3.5 text-emerald-700 font-medium">6</td>
+                                        <td class="py-2 px-3.5 font-medium text-emerald-800">PM Surya Ghar Govt. Subsidy</td>
+                                        <td id="fSubsidy" class="py-2 px-3.5 font-bold text-emerald-700 text-right">- ₹ 78,000</td>
+                                    </tr>
+                                    <tr class="bg-amber-50/80">
+                                        <td class="py-2 px-3.5 text-amber-800 font-bold">7</td>
+                                        <td class="py-2 px-3.5 font-bold text-slate-900">Net Effective Cost to Customer</td>
+                                        <td id="fNetCost" class="py-2 px-3.5 font-extrabold text-orange-600 text-right">₹ 1,17,000</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3.5 text-slate-500 font-medium">8</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">Estimated Annual Electricity Savings</td>
+                                        <td id="fAnnualSavings" class="py-2 px-3.5 font-bold text-emerald-700 text-right">₹ 50,400 / Year</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="py-2 px-3.5 text-slate-500 font-medium">9</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">Total Savings in 25 Years (1% Tariff Escalation)</td>
+                                        <td id="f25YrSavings" class="py-2 px-3.5 font-extrabold text-emerald-700 text-right">₹ 12,85,000</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3.5 text-slate-500 font-medium">10</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">CO₂ Emissions Reduced per Year</td>
+                                        <td id="fCO2" class="py-2 px-3.5 font-semibold text-slate-800 text-right">4.1 Tons / Year</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="py-2 px-3.5 text-slate-500 font-medium">11</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">Estimated Payback Period</td>
+                                        <td id="fPayback" class="py-2 px-3.5 font-bold text-slate-900 text-right">~28 Months</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== PAGE 2: BILL OF MATERIAL & SCOPE OF WORK ==================== -->
+                <div class="a4-page">
+                    <!-- Mini Page Header -->
+                    <div class="flex justify-between items-center pb-3 mb-5 border-b border-slate-200 text-xs text-slate-500">
+                        <span class="font-bold text-slate-800">MITALI ENTERPRISES — Techno-Commercial Proposal</span>
+                        <span>Page 2 of 3</span>
+                    </div>
+
+                    <!-- 2. Bill of Material (BOM) -->
+                    <div class="mb-6">
+                        <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-amber-500 rounded-full"></span> 2. Bill of Material (BOM)
+                        </h4>
+                        <div class="overflow-hidden rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-slate-900 text-white">
+                                        <th class="py-2.5 px-3 font-semibold w-10">Sr.</th>
+                                        <th class="py-2.5 px-3 font-semibold">Component</th>
+                                        <th class="py-2.5 px-3 font-semibold">Capacity / Qty</th>
+                                        <th class="py-2.5 px-3 font-semibold">Make & Specification</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3 text-slate-500">1</td>
+                                        <td class="py-2 px-3 font-semibold text-slate-800">Solar PV Modules</td>
+                                        <td id="bomPanelQty" class="py-2 px-3 font-bold text-slate-900">580 Wp × 6 Nos.</td>
+                                        <td id="bomPanelBrand" class="py-2 px-3 text-slate-700">Waaree Mono TOPCon Bifacial DCR</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="py-2 px-3 text-slate-500">2</td>
+                                        <td class="py-2 px-3 font-semibold text-slate-800">Grid Tie Inverter</td>
+                                        <td id="bomInvQty" class="py-2 px-3 font-bold text-slate-900">3.5 kW × 1 No.</td>
+                                        <td id="bomInvBrand" class="py-2 px-3 text-slate-700">Polycab (IP65, Remote Monitoring)</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3 text-slate-500">3</td>
+                                        <td class="py-2 px-3 font-semibold text-slate-800">Mounting Structure</td>
+                                        <td class="py-2 px-3 text-slate-700">Elevated Roof Type</td>
+                                        <td class="py-2 px-3 text-slate-700">Hot-Dip Galvanized 80×40 Box Pipe (Apollo Make)</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="py-2 px-3 text-slate-500">4</td>
+                                        <td class="py-2 px-3 font-semibold text-slate-800">ACDB & DCDB</td>
+                                        <td class="py-2 px-3 text-slate-700">1 Set Each</td>
+                                        <td class="py-2 px-3 text-slate-700">IP65 Weatherproof with SPD, MCB & Fuse</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3 text-slate-500">5</td>
+                                        <td class="py-2 px-3 font-semibold text-slate-800">Earthing & LA</td>
+                                        <td class="py-2 px-3 text-slate-700">3 Earthing + 1 LA</td>
+                                        <td class="py-2 px-3 text-slate-700">Copper Bonded Rods with Chemical Bag & Copper LA</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="py-2 px-3 text-slate-500">6</td>
+                                        <td class="py-2 px-3 font-semibold text-slate-800">AC & DC Cables</td>
+                                        <td class="py-2 px-3 text-slate-700">As per Site Design</td>
+                                        <td class="py-2 px-3 text-slate-700">KEI / Polycab / Apar (4 Sq.mm Copper)</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3 text-slate-500">7</td>
+                                        <td class="py-2 px-3 font-semibold text-slate-800">Generation Meter</td>
+                                        <td class="py-2 px-3 text-slate-700">5–30 A (LT)</td>
+                                        <td class="py-2 px-3 text-slate-700">Secure Make (MSEDCL Approved)</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/70">
+                                        <td class="py-2 px-3 text-slate-500">8</td>
+                                        <td class="py-2 px-3 font-semibold text-slate-800">Hardware & Conduits</td>
+                                        <td class="py-2 px-3 text-slate-700">Complete Set</td>
+                                        <td class="py-2 px-3 text-slate-700">U/Z Clamps, 20/25mm Precision MMS Conduit</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="py-2 px-3 text-slate-500">9</td>
+                                        <td class="py-2 px-3 font-semibold text-slate-800">Net Metering & Liaison</td>
+                                        <td class="py-2 px-3 text-slate-700">Complete Process</td>
+                                        <td class="py-2 px-3 text-slate-700">Supplier Scope (Load Extension in Customer Scope)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 3. Scope of Work -->
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-emerald-600 rounded-full"></span> 3. Scope of Work
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <p class="font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-compass-drafting text-amber-600"></i> Design & Civil Works
+                                </p>
+                                <ul class="space-y-1 text-slate-600 list-disc list-inside">
+                                    <li>Site Feasibility Survey & Plant Layout</li>
+                                    <li>Grouting & Civil Work for Elevated Structure</li>
+                                    <li>Fixing of Solar PV Modules on MMS</li>
+                                    <li>Weatherproof IP65 Inverter Installation</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <p class="font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-plug-circle-bolt text-emerald-600"></i> Electrical & Commissioning
+                                </p>
+                                <ul class="space-y-1 text-slate-600 list-disc list-inside">
+                                    <li>String Wiring, DCDB & ACDB Assembly</li>
+                                    <li>3x Earthing & Lightning Arrester Setup</li>
+                                    <li>MSEDCL Net Metering & Site Inspection</li>
+                                    <li>Commissioning & Wi-Fi Monitoring Setup</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== PAGE 3: COMMERCIAL OFFER, SAVINGS, WARRANTIES & BANK ==================== -->
+                <div class="a4-page">
+                    <!-- Mini Page Header -->
+                    <div class="flex justify-between items-center pb-3 mb-5 border-b border-slate-200 text-xs text-slate-500">
+                        <span class="font-bold text-slate-800">MITALI ENTERPRISES — Commercial Offer & Terms</span>
+                        <span>Page 3 of 3</span>
+                    </div>
+
+                    <!-- 4. Commercial Offer -->
+                    <div class="mb-6">
+                        <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-amber-500 rounded-full"></span> 4. Commercial Offer
+                        </h4>
+                        <div class="rounded-xl border border-slate-200 overflow-hidden">
+                            <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2 text-sm">
+                                <span class="font-semibold text-slate-700">
+                                    <span id="commCapacity">3.5</span> kW (<span id="commPhase">Single Phase</span>) Grid-Connected Solar Rooftop System (Supply, Installation, BOS & Net Metering)
+                                </span>
+                            </div>
+                            <div class="p-4 bg-white space-y-2.5 text-sm">
+                                <div class="flex justify-between text-slate-600">
+                                    <span>Total Project Cost (Inclusive of GST):</span>
+                                    <span id="commTotal" class="font-bold text-slate-900">₹ 1,95,000</span>
+                                </div>
+                                <div class="flex justify-between text-emerald-700 font-medium">
+                                    <span>Less: PM Surya Ghar Govt. Subsidy (Direct to Bank):</span>
+                                    <span id="commSubsidy" class="font-bold">- ₹ 78,000</span>
+                                </div>
+                                <div class="pt-2.5 border-t border-slate-200 flex justify-between items-center">
+                                    <span class="font-bold text-slate-900">Net Effective Investment:</span>
+                                    <span id="commNet" class="text-xl font-extrabold text-orange-600">₹ 1,17,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. 25-Year Energy & Savings Summary -->
+                    <div class="mb-6">
+                        <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <span class="w-1.5 h-4 bg-emerald-600 rounded-full"></span> 5. 25-Year Energy & Savings Summary
+                        </h4>
+                        <div class="overflow-hidden rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-900 text-white">
+                                        <th class="py-2 px-3 font-semibold">Milestone</th>
+                                        <th class="py-2 px-3 font-semibold text-right">Est. Generation (Units)</th>
+                                        <th class="py-2 px-3 font-semibold text-right">Tariff (₹/Unit)</th>
+                                        <th class="py-2 px-3 font-semibold text-right">Annual Savings (₹)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="savingsTableBody" class="divide-y divide-slate-200">
+                                    <!-- Populated dynamically by JS -->
+                                </tbody>
+                                <tfoot>
+                                    <tr class="bg-emerald-50 font-bold text-emerald-900">
+                                        <td colspan="3" class="py-2.5 px-3 text-right uppercase tracking-wider">Total Estimated 25-Year Savings:</td>
+                                        <td id="savingsTotal25" class="py-2.5 px-3 text-right text-sm font-extrabold text-emerald-700">₹ 12,85,000</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 6. Warranties & Payment Terms -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 text-xs">
+                        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                            <p class="font-bold text-amber-900 mb-2 uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-amber-600"></i> Warranties & Guarantees
+                            </p>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li>• <strong>PV Modules:</strong> 10 Years Manufacturing Defect</li>
+                                <li>• <strong>Power Output:</strong> 25 Years Performance (90% at 10 yrs, 80% at 25 yrs)</li>
+                                <li>• <strong>Grid Tie Inverter:</strong> 8 Years Manufacturer Warranty</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="font-bold text-slate-800 mb-2 uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-credit-card text-slate-600"></i> Payment Terms
+                            </p>
+                            <ul class="space-y-1.5 text-slate-700">
+                                <li>• <strong>50% Advance</strong> with confirmed Purchase Order</li>
+                                <li>• <strong>45% Payment</strong> against material delivery at site</li>
+                                <li>• <strong>5% Payment</strong> after final commissioning</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 7. Terms & Conditions -->
+                    <div class="mb-6 text-[11px] text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                        <p class="font-bold text-slate-800 mb-1 uppercase tracking-wider">Terms & Conditions:</p>
+                        <ol class="list-decimal list-inside space-y-0.5">
+                            <li>Prices are inclusive of GST. Quotation is valid for <strong>30 days</strong> from the date of issue.</li>
+                            <li>Execution period: <strong>45 Days</strong> from the date of PO and advance payment.</li>
+                            <li>Charges for sanction load extension (if required) will be in customer scope.</li>
+                            <li>Subsidy is credited directly to customer's bank account by MNRE/PFMS after 100% completion & payment.</li>
+                        </ol>
+                    </div>
+
+                    <!-- 8. Bank Details & Signatory -->
+                    <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs">
+                        <div class="bg-slate-900 text-white p-3.5 rounded-xl w-full sm:w-auto">
+                            <p class="font-bold text-amber-400 uppercase tracking-wider mb-1 text-[11px]">Bank Account Details</p>
+                            <p class="font-semibold">MITALI ENTERPRISE — AXIS BANK</p>
+                            <p class="text-slate-300">A/C No: <strong class="text-white">924020061106926</strong> | IFSC: <strong class="text-white">UTIB0001240</strong></p>
+                            <p class="text-slate-300">Branch: MALEGAON | Type: Current</p>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <p class="text-slate-500 mb-7">For <strong>MITALI ENTERPRISES</strong></p>
+                            <div class="w-44 border-t border-slate-400 pt-1">
+                                <p class="font-bold text-slate-800">Authorized Signatory</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Saved Quotations Modal (Hidden on Print) -->
+    <div id="savedModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-folder-open text-amber-400"></i>
+                    <h3 class="font-bold text-base">Saved Customer Quotations</h3>
+                </div>
+                <button type="button" onclick="closeSavedModal()" class="text-slate-400 hover:text-white transition cursor-pointer p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-4 border-b border-slate-200 bg-slate-50">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="searchSaved" oninput="renderSavedList()" placeholder="Search by customer name, mobile, or kW..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm bg-white">
+                </div>
+            </div>
+            <div id="savedListContainer" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    </div> <!-- End #mainPortal -->
+
+    <!-- Application Logic -->
+    <script>
+        const PRESETS = {
+            1:   { phase: 'Single Phase', price: 65000,  subsidy: 30000, watt: 580 },
+            2:   { phase: 'Single Phase', price: 125000, subsidy: 60000, watt: 580 },
+            3:   { phase: 'Single Phase', price: 175000, subsidy: 78000, watt: 580 },
+            3.5: { phase: 'Single Phase', price: 195000, subsidy: 78000, watt: 580 },
+            5:   { phase: 'Three Phase',  price: 275000, subsidy: 78000, watt: 580 },
+            10:  { phase: 'Three Phase',  price: 520000, subsidy: 78000, watt: 580 }
+        };
+
+        window.onload = function () {
+            if (sessionStorage.getItem('mitali_logged_in') === 'true') {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainPortal').classList.remove('hidden');
+            }
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('quoteDate').value = today;
+            updateProposal();
+            updateSavedBadge();
+        };
+
+        function togglePassword() {
+            const passInput = document.getElementById('loginPass');
+            const eyeIcon = document.getElementById('eyeIcon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const id = document.getElementById('loginId').value.trim().toUpperCase();
+            const pass = document.getElementById('loginPass').value.trim();
+            const errEl = document.getElementById('loginError');
+
+            if (id === 'MITALI ENTERPRISES' && pass === '12345678') {
+                errEl.classList.add('hidden');
+                sessionStorage.setItem('mitali_logged_in', 'true');
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainPortal').classList.remove('hidden');
+                showToast('Welcome to Mitali Enterprises Portal!');
+            } else {
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            sessionStorage.removeItem('mitali_logged_in');
+            document.getElementById('mainPortal').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+        }
+
+        function formatINR(num) {
+            return '₹ ' + Math.round(num || 0).toLocaleString('en-IN');
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr;
+            return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        function applyPreset(kw) {
+            const p = PRESETS[kw];
+            document.getElementById('sysCapacity').value = kw;
+            if (p) {
+                document.getElementById('sysPhase').value = p.phase;
+                document.getElementById('totalCost').value = p.price;
+                document.getElementById('subsidyAmount').value = p.subsidy;
+                document.getElementById('panelWattage').value = p.watt;
+            }
+            highlightPresetBtn(kw);
+            updateProposal();
+        }
+
+        function onManualCapacityChange() {
+            const kw = parseFloat(document.getElementById('sysCapacity').value) || 0;
+            highlightPresetBtn(kw);
+
+            // Auto-adjust PM Surya Ghar subsidy
+            let sub = 0;
+            if (kw >= 3) sub = 78000;
+            else if (kw >= 2) sub = 60000;
+            else if (kw >= 1) sub = 30000;
+            document.getElementById('subsidyAmount').value = sub;
+
+            updateProposal();
+        }
+
+        function highlightPresetBtn(kw) {
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                if (Number(btn.dataset.kw) === kw) {
+                    btn.classList.remove('bg-slate-50', 'border-slate-200', 'text-slate-800');
+                    btn.classList.add('bg-amber-500', 'border-amber-500', 'text-white');
+                } else {
+                    btn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-800');
+                    btn.classList.remove('bg-amber-500', 'border-amber-500', 'text-white');
+                }
+            });
+        }
+
+        function updateProposal() {
+            const custName = document.getElementById('custName').value.trim() || 'Valued Customer';
+            const custPhone = document.getElementById('custPhone').value.trim();
+            const custAddress = document.getElementById('custAddress').value.trim();
+            const quoteDate = formatDate(document.getElementById('quoteDate').value);
+
+            const kw = parseFloat(document.getElementById('sysCapacity').value) || 0;
+            const phase = document.getElementById('sysPhase').value;
+            const panelBrand = document.getElementById('panelBrand').value;
+            const panelWatt = parseInt(document.getElementById('panelWattage').value) || 580;
+            const inverterBrand = document.getElementById('inverterBrand').value;
+
+            const totalCost = parseFloat(document.getElementById('totalCost').value) || 0;
+            const subsidy = parseFloat(document.getElementById('subsidyAmount').value) || 0;
+            const netCost = Math.max(0, totalCost - subsidy);
+            const unitRate = parseFloat(document.getElementById('unitRate').value) || 10;
+
+            // Calculations
+            const panelCount = Math.max(1, Math.ceil((kw * 1000) / panelWatt));
+            const areaSqFt = Math.round(kw * 100);
+            const areaSqM = Math.round(areaSqFt * 0.0929);
+
+            // ~1440 units per kW per year (4 units/kW/day * 360 days)
+            const year1Units = Math.round(kw * 1440);
+            const year1Savings = year1Units * unitRate;
+
+            // 25-year savings with 0.5% annual panel degradation & 1% annual tariff escalation
+            let total25Savings = 0;
+            const milestones = [1, 5, 10, 15, 20, 25];
+            let milestoneRows = '';
+
+            for (let yr = 1; yr <= 25; yr++) {
+                const yrUnits = Math.round(year1Units * Math.pow(0.995, yr - 1));
+                const yrRate = unitRate * Math.pow(1.01, yr - 1);
+                const yrSav = Math.round(yrUnits * yrRate);
+                total25Savings += yrSav;
+
+                if (milestones.includes(yr)) {
+                    milestoneRows += `
+                        <tr class="${yr % 2 === 0 ? 'bg-slate-50/70' : 'bg-white'}">
+                            <td class="py-2 px-3 font-semibold text-slate-800">Year ${yr}</td>
+                            <td class="py-2 px-3 text-right text-slate-700">${yrUnits.toLocaleString('en-IN')} kWh</td>
+                            <td class="py-2 px-3 text-right text-slate-700">₹ ${yrRate.toFixed(2)}</td>
+                            <td class="py-2 px-3 text-right font-bold text-emerald-700">${formatINR(yrSav)}</td>
+                        </tr>
+                    `;
+                }
+            }
+
+            const co2PerYear = (kw * 1.18).toFixed(1);
+            const paybackMonths = year1Savings > 0 ? Math.max(1, Math.round((netCost / year1Savings) * 12)) : 0;
+
+            // Update Sidebar
+            document.getElementById('sidebarNetCost').textContent = formatINR(netCost);
+
+            // Update Page 1
+            document.getElementById('p1Date').textContent = quoteDate;
+            document.getElementById('p1Capacity').textContent = kw;
+            document.getElementById('p1Phase').textContent = phase;
+            document.getElementById('p1CustName').textContent = custName;
+
+            const p1AddrEl = document.getElementById('p1CustAddress');
+            if (custAddress) {
+                p1AddrEl.textContent = custAddress;
+                p1AddrEl.classList.remove('hidden');
+            } else {
+                p1AddrEl.classList.add('hidden');
+            }
+
+            const p1PhoneEl = document.getElementById('p1CustPhone');
+            if (custPhone) {
+                p1PhoneEl.textContent = 'Mobile: ' + custPhone;
+                p1PhoneEl.classList.remove('hidden');
+            } else {
+                p1PhoneEl.classList.add('hidden');
+            }
+
+            // Facts & Figures
+            document.getElementById('fCapacity').textContent = kw;
+            document.getElementById('fPhase').textContent = phase;
+            document.getElementById('fTech').textContent = panelBrand;
+            document.getElementById('fArea').textContent = areaSqFt;
+            document.getElementById('fAreaSqm').textContent = areaSqM;
+            document.getElementById('fTotalCost').textContent = formatINR(totalCost);
+            document.getElementById('fSubsidy').textContent = '- ' + formatINR(subsidy);
+            document.getElementById('fNetCost').textContent = formatINR(netCost);
+            document.getElementById('fAnnualSavings').textContent = formatINR(year1Savings) + ' / Year';
+            document.getElementById('f25YrSavings').textContent = formatINR(total25Savings);
+            document.getElementById('fCO2').textContent = co2PerYear + ' Tons / Year';
+            document.getElementById('fPayback').textContent = '~' + paybackMonths + ' Months';
+
+            // Update Page 2 (BOM)
+            document.getElementById('bomPanelQty').textContent = `${panelWatt} Wp × ${panelCount} Nos.`;
+            document.getElementById('bomPanelBrand').textContent = panelBrand;
+            document.getElementById('bomInvQty').textContent = `${kw} kW × 1 No.`;
+            document.getElementById('bomInvBrand').textContent = `${inverterBrand} (IP65, Remote Monitoring)`;
+
+            // Update Page 3 (Commercial & Savings)
+            document.getElementById('commCapacity').textContent = kw;
+            document.getElementById('commPhase').textContent = phase;
+            document.getElementById('commTotal').textContent = formatINR(totalCost);
+            document.getElementById('commSubsidy').textContent = '- ' + formatINR(subsidy);
+            document.getElementById('commNet').textContent = formatINR(netCost);
+
+            document.getElementById('savingsTableBody').innerHTML = milestoneRows;
+            document.getElementById('savingsTotal25').textContent = formatINR(total25Savings);
+        }
+
+        function shareWhatsApp() {
+            const custName = document.getElementById('custName').value.trim() || 'Sir/Madam';
+            const kw = document.getElementById('sysCapacity').value;
+            const phase = document.getElementById('sysPhase').value;
+            const totalCost = parseFloat(document.getElementById('totalCost').value) || 0;
+            const subsidy = parseFloat(document.getElementById('subsidyAmount').value) || 0;
+            const netCost = Math.max(0, totalCost - subsidy);
+
+            let msg = `*MITALI ENTERPRISES - Solar Quotation*\n`;
+            msg += `Hello ${custName},\n`;
+            msg += `Here is your solar system proposal summary:\n\n`;
+            msg += `☀️ *System:* ${kw} kW (${phase}) Grid-Connected\n`;
+            msg += `💰 *Total Cost (Incl. GST):* ${formatINR(totalCost)}\n`;
+            if (subsidy > 0) {
+                msg += `🏛️ *PM Surya Ghar Subsidy:* -${formatINR(subsidy)}\n`;
+            }
+            msg += `✅ *Net Effective Cost:* ${formatINR(netCost)}\n\n`;
+            msg += `📞 Contact: 7559209975 / 7020060349\n`;
+            msg += `📍 Near Sai Celebration Mangal Karyalay, Nampur Road, Malegaon 423203`;
+
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = msg;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Quotation summary copied! Opening WhatsApp...');
+            } catch (e) {
+                // Ignore clipboard fallback errors
+            }
+
+            const phone = document.getElementById('custPhone').value.replace(/\D/g, '');
+            const waUrl = phone.length >= 10
+                ? `https://wa.me/91${phone.slice(-10)}?text=${encodeURIComponent(msg)}`
+                : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        const STORAGE_KEY = 'mitali_solar_quotations_v1';
+
+        function getSavedQuotations() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function updateSavedBadge() {
+            const list = getSavedQuotations();
+            document.getElementById('savedCountBadge').textContent = list.length;
+        }
+
+        function saveQuotation() {
+            const custName = document.getElementById('custName').value.trim() || 'Valued Customer';
+            const custPhone = document.getElementById('custPhone').value.trim();
+            const custAddress = document.getElementById('custAddress').value.trim();
+            const quoteDate = document.getElementById('quoteDate').value;
+            const kw = document.getElementById('sysCapacity').value;
+            const phase = document.getElementById('sysPhase').value;
+            const panelBrand = document.getElementById('panelBrand').value;
+            const panelWattage = document.getElementById('panelWattage').value;
+            const inverterBrand = document.getElementById('inverterBrand').value;
+            const totalCost = document.getElementById('totalCost').value;
+            const subsidyAmount = document.getElementById('subsidyAmount').value;
+            const unitRate = document.getElementById('unitRate').value;
+
+            const entry = {
+                id: Date.now(),
+                savedAt: new Date().toLocaleString('en-IN'),
+                custName,
+                custPhone,
+                custAddress,
+                quoteDate,
+                kw,
+                phase,
+                panelBrand,
+                panelWattage,
+                inverterBrand,
+                totalCost,
+                subsidyAmount,
+                unitRate
+            };
+
+            const list = getSavedQuotations();
+            list.unshift(entry);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            updateSavedBadge();
+            showToast(`Saved quotation for ${custName}!`);
+        }
+
+        function openSavedModal() {
+            document.getElementById('savedModal').classList.remove('hidden');
+            renderSavedList();
+        }
+
+        function closeSavedModal() {
+            document.getElementById('savedModal').classList.add('hidden');
+        }
+
+        function renderSavedList() {
+            const container = document.getElementById('savedListContainer');
+            const query = (document.getElementById('searchSaved').value || '').toLowerCase();
+            const list = getSavedQuotations().filter(item =>
+                item.custName.toLowerCase().includes(query) ||
+                (item.custPhone || '').toLowerCase().includes(query) ||
+                String(item.kw).includes(query)
+            );
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-slate-400">
+                        <i class="fa-solid fa-folder-open text-3xl mb-2"></i>
+                        <p class="text-sm font-medium">No saved quotations found.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(item => {
+                const netCost = Math.max(0, (parseFloat(item.totalCost) || 0) - (parseFloat(item.subsidyAmount) || 0));
+                return `
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h4 class="font-bold text-slate-900 text-sm">${item.custName}</h4>
+                                <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[11px] font-bold">${item.kw} kW</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                ${item.custPhone ? '<i class="fa-solid fa-phone mr-1"></i>' + item.custPhone + ' • ' : ''}
+                                Net: <strong class="text-emerald-700">${formatINR(netCost)}</strong> • ${item.savedAt}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="loadQuotation(${item.id})" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer">
+                                Load
+                            </button>
+                            <button type="button" onclick="deleteQuotation(${item.id})" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold transition cursor-pointer">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadQuotation(id) {
+            const item = getSavedQuotations().find(q => q.id === id);
+            if (!item) return;
+
+            document.getElementById('custName').value = item.custName || '';
+            document.getElementById('custPhone').value = item.custPhone || '';
+            document.getElementById('custAddress').value = item.custAddress || '';
+            document.getElementById('quoteDate').value = item.quoteDate || new Date().toISOString().split('T')[0];
+            document.getElementById('sysCapacity').value = item.kw || 3.5;
+            document.getElementById('sysPhase').value = item.phase || 'Single Phase';
+            document.getElementById('panelBrand').value = item.panelBrand || 'Waaree Mono TOPCon Bifacial DCR';
+            document.getElementById('panelWattage').value = item.panelWattage || '580';
+            document.getElementById('inverterBrand').value = item.inverterBrand || 'Polycab';
+            document.getElementById('totalCost').value = item.totalCost || 195000;
+            document.getElementById('subsidyAmount').value = item.subsidyAmount || 78000;
+            document.getElementById('unitRate').value = item.unitRate || 10;
+
+            highlightPresetBtn(parseFloat(item.kw));
+            updateProposal();
+            closeSavedModal();
+            showToast(`Loaded quotation for ${item.custName}`);
+        }
+
+        function deleteQuotation(id) {
+            const list = getSavedQuotations().filter(q => q.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            updateSavedBadge();
+            renderSavedList();
+            showToast('Quotation deleted.');
+        }
+
+        function resetForm() {
+            document.getElementById('custName').value = 'RAVI KANNOR';
+            document.getElementById('custPhone').value = '705716XX16';
+            document.getElementById('custAddress').value = '';
+            document.getElementById('quoteDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('unitRate').value = 10;
+            applyPreset(3.5);
+            showToast('Form reset to default.');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
