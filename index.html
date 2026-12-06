@@ -853,25 +853,21 @@
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
-                    await signInAnonymously(auth);
-                }
-
-                const user = auth.currentUser;
-                if (!user) {
-                    window.cloudError = 'Authentication failed.';
-                    return;
+                    try {
+                        await signInAnonymously(auth);
+                    } catch (authErr) {
+                        console.warn("Anonymous auth skipped:", authErr.message);
+                    }
                 }
 
                 const quotesCol = collection(db, 'artifacts', appId, 'public', 'data', 'quotations');
                 window.dbReady = true;
 
                 window.cloudSaveQuotation = async (entry) => {
-                    if (!auth.currentUser) return;
                     await addDoc(quotesCol, entry);
                 };
 
                 window.cloudDeleteQuotation = async (docId) => {
-                    if (!auth.currentUser) return;
                     await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'quotations', docId));
                 };
 
