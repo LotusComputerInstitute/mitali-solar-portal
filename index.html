@@ -11,7 +11,7 @@
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- html2pdf.js for Direct PDF Download -->
@@ -19,8 +19,14 @@
 
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
             background-color: #f1f5f9;
+        }
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+        }
+        .marathi-font {
+            font-family: 'Noto Sans Devanagari', sans-serif;
         }
         h1, h2, h3, h4, .brand-font {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -117,8 +123,22 @@
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold uppercase tracking-wider mb-6 border border-white/20">
                         <i class="fa-solid fa-sun text-amber-300"></i> PM Surya Ghar Yojana Partner
                     </div>
-                    <h1 class="text-3xl font-extrabold tracking-tight leading-tight mb-2">MITALI ENTERPRISES</h1>
-                    <p class="text-amber-100 text-sm font-medium">Solar EPC & Renewable Energy Solutions, Malegaon</p>
+                    <!-- Attractive Marathi Logo on Login Page -->
+                    <div class="flex items-center gap-4 mb-3">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-950/80 border-2 border-amber-300 shadow-xl flex items-center justify-center shrink-0">
+                            <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="32" cy="22" r="10" fill="#fbbf24"/>
+                                <path d="M32 6V10M32 34V38M16 22H20M44 22H48M20.7 10.7L23.5 13.5M40.5 30.5L43.3 33.3M43.3 10.7L40.5 13.5M23.5 30.5L20.7 33.3" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M12 38H52L46 54H18L12 38Z" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M25 38L23 54M39 38L41 54M15 46H49" stroke="#0f172a" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="marathi-font text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white drop-shadow-sm">मिताली एंटरप्रायझेस</h1>
+                            <p class="text-xs font-extrabold tracking-widest text-amber-200 uppercase mt-0.5">MITALI ENTERPRISES</p>
+                        </div>
+                    </div>
+                    <p class="marathi-font text-amber-100 text-sm font-semibold">सोलर ईपीसी आणि रिन्युएबल एनर्जी सोल्युशन्स, मालेगाव</p>
                 </div>
 
                 <!-- Poster Highlights -->
@@ -286,7 +306,7 @@
                     <div class="space-y-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Customer Name</label>
-                            <input type="text" id="custName" value="RAVI KANNOR" placeholder="Enter customer name" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-bold">
+                            <input type="text" id="custName" value="" placeholder="e.g., RAVI KANNOR" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-bold placeholder:font-normal placeholder:text-slate-400">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
@@ -295,7 +315,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number</label>
-                                <input type="tel" id="custPhone" value="705716XX16" placeholder="e.g., 9876543210" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm">
+                                <input type="tel" id="custPhone" value="" placeholder="e.g., 705716XX16" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm placeholder:text-slate-400">
                             </div>
                         </div>
                         <div>
@@ -405,18 +425,13 @@
                     <!-- Executive Header with Marathi Logo -->
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b-2 border-amber-500">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border-2 border-amber-500 flex items-center justify-center shadow-md shrink-0">
-                                <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="32" cy="22" r="10" fill="#F59E0B"/>
-                                    <path d="M32 6V10M32 34V38M16 22H20M44 22H48M20.7 10.7L23.5 13.5M40.5 30.5L43.3 33.3M43.3 10.7L40.5 13.5M23.5 30.5L20.7 33.3" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
-                                    <path d="M12 40H52L47 55H17L12 40Z" fill="#0284C7" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-                                    <path d="M25 40L23 55M39 40L41 55M14.5 47.5H49.5" stroke="#BAE6FD" stroke-width="1.5"/>
-                                </svg>
+                            <div class="w-14 h-14 rounded-2xl bg-slate-900 border-2 border-amber-500 flex items-center justify-center shadow-md shrink-0 text-amber-400 text-2xl">
+                                <i class="fa-solid fa-solar-panel"></i>
                             </div>
                             <div>
-                                <h2 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-slate-900 leading-none">मिताली एंटरप्रायझेस</h2>
-                                <p class="text-xs font-extrabold tracking-widest text-amber-600 uppercase mt-1">MITALI ENTERPRISES</p>
-                                <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">सोलर ईपीसी आणि रिन्युएबल एनर्जी सोल्युशन्स</p>
+                                <h2 class="marathi-font text-2xl sm:text-[26px] font-extrabold text-slate-900 leading-tight">मिताली एंटरप्रायझेस</h2>
+                                <p class="text-xs font-extrabold tracking-widest text-amber-600 uppercase mt-0.5">MITALI ENTERPRISES</p>
+                                <p class="marathi-font text-[11px] font-bold text-emerald-700 mt-0.5">सोलर ईपीसी आणि रिन्युएबल एनर्जी सोल्युशन्स</p>
                             </div>
                         </div>
                         <div class="text-left sm:text-right text-xs text-slate-600 space-y-0.5">
@@ -506,16 +521,6 @@
                                         <td class="py-2 px-3.5 text-amber-800 font-bold">7</td>
                                         <td class="py-2 px-3.5 font-bold text-slate-900">ग्राहकाची अंतिम किंमत / Net Effective Cost</td>
                                         <td id="fNetCost" class="py-2 px-3.5 font-extrabold text-orange-600 text-right">₹ 1,12,000</td>
-                                    </tr>
-                                    <tr class="bg-emerald-50/60">
-                                        <td class="py-2 px-3.5 text-emerald-700 font-medium">6</td>
-                                        <td class="py-2 px-3.5 font-medium text-emerald-800">PM Surya Ghar Govt. Subsidy</td>
-                                        <td id="fSubsidy" class="py-2 px-3.5 font-bold text-emerald-700 text-right">- ₹ 78,000</td>
-                                    </tr>
-                                    <tr class="bg-amber-50/80">
-                                        <td class="py-2 px-3.5 text-amber-800 font-bold">7</td>
-                                        <td class="py-2 px-3.5 font-bold text-slate-900">Net Effective Cost to Customer</td>
-                                        <td id="fNetCost" class="py-2 px-3.5 font-extrabold text-orange-600 text-right">₹ 1,17,000</td>
                                     </tr>
                                     <tr class="bg-white">
                                         <td class="py-2 px-3.5 text-slate-500 font-medium">8</td>
@@ -690,14 +695,6 @@
                                     <span class="font-bold text-slate-900">Net Effective Investment:</span>
                                     <span id="commNet" class="text-xl font-extrabold text-orange-600">₹ 1,12,000</span>
                                 </div>
-                                <div class="flex justify-between text-emerald-700 font-medium">
-                                    <span>Less: PM Surya Ghar Govt. Subsidy (Direct to Bank):</span>
-                                    <span id="commSubsidy" class="font-bold">- ₹ 78,000</span>
-                                </div>
-                                <div class="pt-2.5 border-t border-slate-200 flex justify-between items-center">
-                                    <span class="font-bold text-slate-900">Net Effective Investment:</span>
-                                    <span id="commNet" class="text-xl font-extrabold text-orange-600">₹ 1,17,000</span>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -766,7 +763,7 @@
                     </div>
 
                     <!-- 8. Bank Details & Signatory -->
-                    <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs">
+                    <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 text-xs" style="page-break-inside: avoid; break-inside: avoid;">
                         <div class="bg-slate-900 text-white p-3.5 rounded-xl w-full sm:w-auto">
                             <p class="font-bold text-amber-400 uppercase tracking-wider mb-1 text-[11px]">Bank Account Details</p>
                             <p class="font-semibold">MITALI ENTERPRISE — AXIS BANK</p>
@@ -1362,8 +1359,8 @@
         }
 
         function resetForm() {
-            document.getElementById('custName').value = 'RAVI KANNOR';
-            document.getElementById('custPhone').value = '705716XX16';
+            document.getElementById('custName').value = '';
+            document.getElementById('custPhone').value = '';
             document.getElementById('custAddress').value = '';
             document.getElementById('quoteDate').value = new Date().toISOString().split('T')[0];
             document.getElementById('unitRate').value = 10;
@@ -1392,12 +1389,12 @@
             const filename = `Mitali_Solar_Quotation_${custName}_${kw}kW.pdf`;
 
             const opt = {
-                margin: [6, 6, 6, 6],
+                margin: [5, 5, 5, 5],
                 filename: filename,
                 image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, logging: false },
+                html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0 },
                 jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                pagebreak: { mode: ['css', 'legacy'], after: '.a4-page' }
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
             };
 
             html2pdf().set(opt).from(element).save().then(() => {
