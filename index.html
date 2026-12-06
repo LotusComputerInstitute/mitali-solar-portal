@@ -831,6 +831,7 @@
 
         window.cloudQuotes = [];
         window.dbReady = false;
+        window.cloudError = '';
 
         async function initCloudSync() {
             try {
@@ -856,7 +857,10 @@
                 }
 
                 const user = auth.currentUser;
-                if (!user) return;
+                if (!user) {
+                    window.cloudError = 'Authentication failed.';
+                    return;
+                }
 
                 const quotesCol = collection(db, 'artifacts', appId, 'public', 'data', 'quotations');
                 window.dbReady = true;
@@ -882,13 +886,15 @@
                     if (typeof renderSavedList === 'function') renderSavedList();
                 }, (error) => {
                     console.error("Real-time sync error:", error);
+                    window.cloudError = error.message || 'Firestore permission denied.';
                 });
             } catch (err) {
                 console.error("Cloud init error:", err);
+                window.cloudError = err.message || 'Cloud connection failed.';
             }
         }
 
-        initCloudSync();
+        window.cloudInitPromise = initCloudSync();
     </script>
 
     <!-- Application Logic -->
@@ -913,20 +919,6 @@
             updateProposal();
             updateSavedBadge();
         };
-
-        function togglePassword() {
-            const passInput = document.getElementById('loginPass');
-            const eyeIcon = document.getElementById('eyeIcon');
-            if (passInput.type === 'password') {
-                passInput.type = 'text';
-                eyeIcon.classList.remove('fa-eye');
-                eyeIcon.classList.add('fa-eye-slash');
-            } else {
-                passInput.type = 'password';
-                eyeIcon.classList.remove('fa-eye-slash');
-                eyeIcon.classList.add('fa-eye');
-            }
-        }
 
         function handleLogin(e) {
             e.preventDefault();
@@ -1233,11 +1225,19 @@
                 unitRate
             };
 
+            if (!window.dbReady && window.cloudInitPromise) {
+                await window.cloudInitPromise;
+            }
+
             if (window.dbReady && window.cloudSaveQuotation) {
-                await window.cloudSaveQuotation(entry);
-                showToast(`Saved to Cloud for ${custName}!`);
+                try {
+                    await window.cloudSaveQuotation(entry);
+                    showToast(`Saved to Cloud for ${custName}!`);
+                } catch (err) {
+                    showToast('Save failed: ' + (err.message || 'Permission error'));
+                }
             } else {
-                showToast('Cloud sync is connecting, please try again.');
+                showToast(window.cloudError ? 'Cloud Error: ' + window.cloudError : 'Cloud sync is connecting, please try again.');
             }
         }
 
