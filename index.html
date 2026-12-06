@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mitali Enterprises - Solar Quotation & Proposal Portal</title>
+    <!-- Custom Solar Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23f59e0b'/%3E%3Cpath d='M14 40h36l-4 14H18z' fill='%2338bdf8' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M25 40l-2 14M39 40l2 14M16 47h32' stroke='%230f172a' stroke-width='1.5'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -150,7 +152,7 @@
             <!-- Right Side: Staff Login Form -->
             <div class="md:col-span-6 p-8 sm:p-10 flex flex-col justify-center bg-slate-900 text-white">
                 <div class="mb-6">
-                    <h2 class="text-2xl font-bold text-white">Staff Portal Login</h2>
+                    <h2 class="text-2xl font-bold text-white">Office Login</h2>
                     <p class="text-sm text-slate-400 mt-1">Sign in to generate & manage customer solar quotations.</p>
                 </div>
 
@@ -167,7 +169,7 @@
                         <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
                         <div class="relative">
                             <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                            <input type="password" id="loginPass" value="12345678" required class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm font-semibold">
+                            <input type="password" id="loginPass" value="" placeholder="Enter password" required class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm font-semibold">
                             <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer">
                                 <i id="eyeIcon" class="fa-solid fa-eye text-sm"></i>
                             </button>
@@ -267,8 +269,9 @@
                         <button type="button" onclick="applyPreset(2)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="2">2 kW</button>
                         <button type="button" onclick="applyPreset(3)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="3">3 kW</button>
                         <button type="button" onclick="applyPreset(3.5)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500 text-white transition cursor-pointer" data-kw="3.5">3.5 kW</button>
+                        <button type="button" onclick="applyPreset(4.2)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="4.2">4.2 kW</button>
                         <button type="button" onclick="applyPreset(5)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="5">5 kW</button>
-                        <button type="button" onclick="applyPreset(10)" class="preset-btn px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="10">10 kW</button>
+                        <button type="button" onclick="applyPreset(10)" class="preset-btn col-span-3 px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-400 transition cursor-pointer" data-kw="10">10 kW</button>
                     </div>
                 </div>
 
@@ -283,17 +286,24 @@
                     <div class="space-y-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Customer Name</label>
-                            <input type="text" id="custName" value="RAVI KANNOR" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm font-medium">
+                            <input type="text" id="custName" value="RAVI KANNOR" placeholder="Enter customer name" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-bold">
                         </div>
                         <div class="grid grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Proposal Date</label>
-                                <input type="date" id="quoteDate" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Quotation Date</label>
+                                <input type="date" id="quoteDate" onchange="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-600 mb-1">Mobile Number</label>
                                 <input type="tel" id="custPhone" value="705716XX16" placeholder="e.g., 9876543210" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none text-sm">
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Connection Type (प्रकार)</label>
+                            <select id="systemType" onchange="onSystemTypeChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-bold bg-white">
+                                <option value="Residential">Residential (घरगुती - With Subsidy)</option>
+                                <option value="Commercial">Commercial (व्यावसायिक / दुकान / हॉटेल - No Subsidy)</option>
+                            </select>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Village / Address</label>
@@ -356,12 +366,12 @@
 
                         <div class="grid grid-cols-2 gap-3 pt-1">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">Total Cost (Incl. GST)</label>
-                                <input type="number" id="totalCost" value="195000" min="0" step="1000" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-bold text-slate-900">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Total Cost (Incl. GST) <span class="text-[10px] text-amber-600 font-normal">(Editable)</span></label>
+                                <input type="number" id="totalCost" value="190000" min="0" step="any" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 outline-none text-sm font-bold text-slate-900">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1">PM Surya Ghar Subsidy</label>
-                                <input type="number" id="subsidyAmount" value="78000" min="0" step="1000" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-emerald-700">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">PM Surya Ghar Subsidy <span class="text-[10px] text-emerald-600 font-normal">(Editable)</span></label>
+                                <input type="number" id="subsidyAmount" value="78000" min="0" step="any" oninput="updateProposal()" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none text-sm font-bold text-emerald-700">
                             </div>
                         </div>
 
@@ -392,15 +402,21 @@
                 <div id="proposalPages">
                 <!-- ==================== PAGE 1: COVER & FACTS AT A GLANCE ==================== -->
                 <div class="a4-page">
-                    <!-- Executive Header -->
+                    <!-- Executive Header with Marathi Logo -->
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b-2 border-amber-500">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 border-2 border-amber-500 flex items-center justify-center text-amber-400 shadow-sm">
-                                <i class="fa-solid fa-solar-panel text-xl"></i>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 border-2 border-amber-500 flex items-center justify-center shadow-md shrink-0">
+                                <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="32" cy="22" r="10" fill="#F59E0B"/>
+                                    <path d="M32 6V10M32 34V38M16 22H20M44 22H48M20.7 10.7L23.5 13.5M40.5 30.5L43.3 33.3M43.3 10.7L40.5 13.5M23.5 30.5L20.7 33.3" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M12 40H52L47 55H17L12 40Z" fill="#0284C7" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M25 40L23 55M39 40L41 55M14.5 47.5H49.5" stroke="#BAE6FD" stroke-width="1.5"/>
+                                </svg>
                             </div>
                             <div>
-                                <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">MITALI ENTERPRISES</h2>
-                                <p class="text-xs font-bold text-emerald-700 uppercase tracking-widest">Solar EPC & Renewable Energy Solutions</p>
+                                <h2 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-slate-900 leading-none">मिताली एंटरप्रायझेस</h2>
+                                <p class="text-xs font-extrabold tracking-widest text-amber-600 uppercase mt-1">MITALI ENTERPRISES</p>
+                                <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">सोलर ईपीसी आणि रिन्युएबल एनर्जी सोल्युशन्स</p>
                             </div>
                         </div>
                         <div class="text-left sm:text-right text-xs text-slate-600 space-y-0.5">
@@ -413,7 +429,7 @@
                     <!-- Proposal Banner -->
                     <div class="my-6 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-6 shadow-sm border-l-4 border-amber-500">
                         <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-                            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider">Techno-Commercial Proposal</span>
+                            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider">Techno-Commercial Proposal • <span id="p1SysType">Residential</span></span>
                             <span class="text-xs text-slate-300">Date: <strong id="p1Date" class="text-white">06 Dec 2026</strong></span>
                         </div>
                         <h3 class="text-xl sm:text-2xl font-extrabold leading-snug text-white">
@@ -478,8 +494,18 @@
                                     </tr>
                                     <tr class="bg-white">
                                         <td class="py-2 px-3.5 text-slate-500 font-medium">5</td>
-                                        <td class="py-2 px-3.5 font-medium text-slate-700">Total Project Cost (Incl. GST)</td>
-                                        <td id="fTotalCost" class="py-2 px-3.5 font-bold text-slate-900 text-right">₹ 1,95,000</td>
+                                        <td class="py-2 px-3.5 font-medium text-slate-700">एकूण प्रोजेक्ट किंमत / Total Cost (Incl. GST)</td>
+                                        <td id="fTotalCost" class="py-2 px-3.5 font-bold text-slate-900 text-right">₹ 1,90,000</td>
+                                    </tr>
+                                    <tr id="fSubsidyRow" class="bg-emerald-50/60">
+                                        <td class="py-2 px-3.5 text-emerald-700 font-medium">6</td>
+                                        <td class="py-2 px-3.5 font-medium text-emerald-800">सरकारी सबसिडी / PM Surya Ghar Subsidy</td>
+                                        <td id="fSubsidy" class="py-2 px-3.5 font-bold text-emerald-700 text-right">- ₹ 78,000</td>
+                                    </tr>
+                                    <tr class="bg-amber-50/80">
+                                        <td class="py-2 px-3.5 text-amber-800 font-bold">7</td>
+                                        <td class="py-2 px-3.5 font-bold text-slate-900">ग्राहकाची अंतिम किंमत / Net Effective Cost</td>
+                                        <td id="fNetCost" class="py-2 px-3.5 font-extrabold text-orange-600 text-right">₹ 1,12,000</td>
                                     </tr>
                                     <tr class="bg-emerald-50/60">
                                         <td class="py-2 px-3.5 text-emerald-700 font-medium">6</td>
@@ -654,7 +680,15 @@
                             <div class="p-4 bg-white space-y-2.5 text-sm">
                                 <div class="flex justify-between text-slate-600">
                                     <span>Total Project Cost (Inclusive of GST):</span>
-                                    <span id="commTotal" class="font-bold text-slate-900">₹ 1,95,000</span>
+                                    <span id="commTotal" class="font-bold text-slate-900">₹ 1,90,000</span>
+                                </div>
+                                <div id="commSubsidyRow" class="flex justify-between text-emerald-700 font-medium">
+                                    <span>Less: PM Surya Ghar Govt. Subsidy (Direct to Bank):</span>
+                                    <span id="commSubsidy" class="font-bold">- ₹ 78,000</span>
+                                </div>
+                                <div class="pt-2.5 border-t border-slate-200 flex justify-between items-center">
+                                    <span class="font-bold text-slate-900">Net Effective Investment:</span>
+                                    <span id="commNet" class="text-xl font-extrabold text-orange-600">₹ 1,12,000</span>
                                 </div>
                                 <div class="flex justify-between text-emerald-700 font-medium">
                                     <span>Less: PM Surya Ghar Govt. Subsidy (Direct to Bank):</span>
@@ -864,11 +898,12 @@
     <script>
         const PRESETS = {
             1:   { phase: 'Single Phase', price: 65000,  subsidy: 30000, watt: 580 },
-            2:   { phase: 'Single Phase', price: 125000, subsidy: 60000, watt: 580 },
-            3:   { phase: 'Single Phase', price: 175000, subsidy: 78000, watt: 580 },
-            3.5: { phase: 'Single Phase', price: 195000, subsidy: 78000, watt: 580 },
-            5:   { phase: 'Three Phase',  price: 275000, subsidy: 78000, watt: 580 },
-            10:  { phase: 'Three Phase',  price: 520000, subsidy: 78000, watt: 580 }
+            2:   { phase: 'Single Phase', price: 130000, subsidy: 60000, watt: 580 },
+            3:   { phase: 'Single Phase', price: 185000, subsidy: 78000, watt: 580 },
+            3.5: { phase: 'Single Phase', price: 190000, subsidy: 78000, watt: 580 },
+            4.2: { phase: 'Single Phase', price: 230000, subsidy: 78000, watt: 580 },
+            5:   { phase: 'Three Phase',  price: 280000, subsidy: 78000, watt: 580 },
+            10:  { phase: 'Three Phase',  price: 400000, subsidy: 78000, watt: 580 }
         };
 
         window.onload = function () {
@@ -933,13 +968,29 @@
         function applyPreset(kw) {
             const p = PRESETS[kw];
             document.getElementById('sysCapacity').value = kw;
+            const sysType = document.getElementById('systemType').value;
             if (p) {
                 document.getElementById('sysPhase').value = p.phase;
                 document.getElementById('totalCost').value = p.price;
-                document.getElementById('subsidyAmount').value = p.subsidy;
+                document.getElementById('subsidyAmount').value = sysType === 'Commercial' ? 0 : p.subsidy;
                 document.getElementById('panelWattage').value = p.watt;
             }
             highlightPresetBtn(kw);
+            updateProposal();
+        }
+
+        function onSystemTypeChange() {
+            const sysType = document.getElementById('systemType').value;
+            const kw = parseFloat(document.getElementById('sysCapacity').value) || 0;
+            if (sysType === 'Commercial') {
+                document.getElementById('subsidyAmount').value = 0;
+            } else {
+                let sub = 0;
+                if (kw >= 3) sub = 78000;
+                else if (kw >= 2) sub = 60000;
+                else if (kw >= 1) sub = 30000;
+                document.getElementById('subsidyAmount').value = sub;
+            }
             updateProposal();
         }
 
@@ -947,11 +998,18 @@
             const kw = parseFloat(document.getElementById('sysCapacity').value) || 0;
             highlightPresetBtn(kw);
 
-            // Auto-adjust PM Surya Ghar subsidy
+            // Auto-switch to Commercial if capacity > 10 kW
+            if (kw > 10) {
+                document.getElementById('systemType').value = 'Commercial';
+            }
+
+            const sysType = document.getElementById('systemType').value;
             let sub = 0;
-            if (kw >= 3) sub = 78000;
-            else if (kw >= 2) sub = 60000;
-            else if (kw >= 1) sub = 30000;
+            if (sysType === 'Residential') {
+                if (kw >= 3) sub = 78000;
+                else if (kw >= 2) sub = 60000;
+                else if (kw >= 1) sub = 30000;
+            }
             document.getElementById('subsidyAmount').value = sub;
 
             updateProposal();
@@ -976,6 +1034,7 @@
             const quoteDate = formatDate(document.getElementById('quoteDate').value);
 
             const kw = parseFloat(document.getElementById('sysCapacity').value) || 0;
+            const sysType = document.getElementById('systemType').value;
             const phase = document.getElementById('sysPhase').value;
             const panelBrand = document.getElementById('panelBrand').value;
             const panelWatt = parseInt(document.getElementById('panelWattage').value) || 580;
@@ -1025,6 +1084,7 @@
             document.getElementById('sidebarNetCost').textContent = formatINR(netCost);
 
             // Update Page 1
+            document.getElementById('p1SysType').textContent = sysType;
             document.getElementById('p1Date').textContent = quoteDate;
             document.getElementById('p1Capacity').textContent = kw;
             document.getElementById('p1Phase').textContent = phase;
@@ -1055,10 +1115,21 @@
             document.getElementById('fTotalCost').textContent = formatINR(totalCost);
             document.getElementById('fSubsidy').textContent = '- ' + formatINR(subsidy);
             document.getElementById('fNetCost').textContent = formatINR(netCost);
+
+            const fSubRow = document.getElementById('fSubsidyRow');
+            const commSubRow = document.getElementById('commSubsidyRow');
+            if (sysType === 'Commercial' || subsidy <= 0) {
+                fSubRow.classList.add('hidden');
+                commSubRow.classList.add('hidden');
+            } else {
+                fSubRow.classList.remove('hidden');
+                commSubRow.classList.remove('hidden');
+            }
+
             document.getElementById('fAnnualSavings').textContent = formatINR(year1Savings) + ' / Year';
             document.getElementById('f25YrSavings').textContent = formatINR(total25Savings);
             document.getElementById('fCO2').textContent = co2PerYear + ' Tons / Year';
-            document.getElementById('fPayback').textContent = '~' + paybackMonths + ' Months';
+            document.getElementById('fPayback').textContent = `~${paybackMonths} Months`;
 
             // Update Page 2 (BOM)
             document.getElementById('bomPanelQty').textContent = `${panelWatt} Wp × ${panelCount} Nos.`;
@@ -1078,20 +1149,24 @@
         }
 
         function shareWhatsApp() {
-            const custName = document.getElementById('custName').value.trim() || 'Sir/Madam';
-            const kw = document.getElementById('sysCapacity').value;
+            const custName = document.getElementById('custName').value.trim() || 'Valued Customer';
+            const kw = parseFloat(document.getElementById('sysCapacity').value) || 0;
             const phase = document.getElementById('sysPhase').value;
+            const panelBrand = document.getElementById('panelBrand').value;
+            const inverterBrand = document.getElementById('inverterBrand').value;
             const totalCost = parseFloat(document.getElementById('totalCost').value) || 0;
             const subsidy = parseFloat(document.getElementById('subsidyAmount').value) || 0;
             const netCost = Math.max(0, totalCost - subsidy);
+            const sysType = document.getElementById('systemType').value;
 
-            let msg = `*MITALI ENTERPRISES - Solar Quotation*\n`;
-            msg += `Hello ${custName},\n`;
-            msg += `Here is your solar system proposal summary:\n\n`;
-            msg += `☀️ *System:* ${kw} kW (${phase}) Grid-Connected\n`;
+            let msg = `☀️ *MITALI ENTERPRISES - Solar Quotation* ☀️\n\n`;
+            msg += `👤 *Customer:* ${custName}\n`;
+            msg += `⚡ *System:* ${kw} kW (${phase}) - ${sysType}\n`;
+            msg += `🔋 *Panels:* ${panelBrand}\n`;
+            msg += `🔌 *Inverter:* ${inverterBrand}\n`;
             msg += `💰 *Total Cost (Incl. GST):* ${formatINR(totalCost)}\n`;
-            if (subsidy > 0) {
-                msg += `🏛️ *PM Surya Ghar Subsidy:* -${formatINR(subsidy)}\n`;
+            if (sysType === 'Residential' && subsidy > 0) {
+                msg += `🏛️ *PM Surya Ghar Subsidy:* - ${formatINR(subsidy)}\n`;
             }
             msg += `✅ *Net Effective Cost:* ${formatINR(netCost)}\n\n`;
             msg += `📞 Contact: 7559209975 / 7020060349\n`;
