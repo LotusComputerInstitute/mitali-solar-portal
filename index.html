@@ -444,7 +444,7 @@
                     <!-- Proposal Banner -->
                     <div class="my-6 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white rounded-2xl p-6 shadow-sm border-l-4 border-amber-500">
                         <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-                            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider">Techno-Commercial Proposal • <span id="p1SysType">Residential</span></span>
+                            <span id="p1ProposalBadge" class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider">Residential Solar Proposal</span>
                             <span class="text-xs text-slate-300">Date: <strong id="p1Date" class="text-white">06 Dec 2026</strong></span>
                         </div>
                         <h3 class="text-xl sm:text-2xl font-extrabold leading-snug text-white">
@@ -1069,7 +1069,7 @@
             document.getElementById('sidebarNetCost').textContent = formatINR(netCost);
 
             // Update Page 1
-            document.getElementById('p1SysType').textContent = sysType;
+            document.getElementById('p1ProposalBadge').textContent = sysType === 'Residential' ? 'Residential Solar Proposal' : 'Commercial Solar Proposal';
             document.getElementById('p1Date').textContent = quoteDate;
             document.getElementById('p1Capacity').textContent = kw;
             document.getElementById('p1Phase').textContent = phase;
