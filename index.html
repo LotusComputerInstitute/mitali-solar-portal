@@ -667,14 +667,14 @@
                 <div class="a4-page">
                     <!-- Mini Page Header -->
                     <div class="flex justify-between items-center pb-3 mb-5 border-b border-slate-200 text-xs text-slate-500">
-                        <span class="font-bold text-slate-800">MITALI ENTERPRISES — Commercial Offer & Terms</span>
+                        <span id="p3HeaderTitle" class="font-bold text-slate-800">MITALI ENTERPRISES — Residential Offer & Terms</span>
                         <span>Page 3 of 3</span>
                     </div>
 
                     <!-- 4. Commercial Offer -->
                     <div class="mb-6">
                         <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center gap-2">
-                            <span class="w-1.5 h-4 bg-amber-500 rounded-full"></span> 4. Commercial Offer
+                            <span class="w-1.5 h-4 bg-amber-500 rounded-full"></span> <span id="p3OfferTitle">4. Residential Offer</span>
                         </h4>
                         <div class="rounded-xl border border-slate-200 overflow-hidden">
                             <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2 text-sm">
@@ -1123,6 +1123,12 @@
             document.getElementById('bomInvBrand').textContent = `${inverterBrand} (IP65, Remote Monitoring)`;
 
             // Update Page 3 (Commercial & Savings)
+            document.getElementById('p3HeaderTitle').textContent = sysType === 'Residential'
+                ? 'MITALI ENTERPRISES — Residential Offer & Terms'
+                : 'MITALI ENTERPRISES — Commercial Offer & Terms';
+            document.getElementById('p3OfferTitle').textContent = sysType === 'Residential'
+                ? '4. Residential Offer'
+                : '4. Commercial Offer';
             document.getElementById('commCapacity').textContent = kw;
             document.getElementById('commPhase').textContent = phase;
             document.getElementById('commTotal').textContent = formatINR(totalCost);
